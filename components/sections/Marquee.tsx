@@ -1,36 +1,65 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+const stagger = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } as const,
+  },
+};
+
 export default function Marquee() {
-  const items = [
-    "Brand Identity",
-    "Web Design",
-    "Motion Design",
-    "Digital Strategy",
-    "UX Design",
-    "Creative Direction",
+  const clients = [
+    "Strive Digital",
+    "Lumio Agency",
+    "Vanta Co.",
+    "Nexus Studio",
+    "Orbit Media",
+    "Acme Corp",
   ];
 
   return (
-    <div className="overflow-hidden bg-[#0D000D] py-4">
-      <style>{`
-        @keyframes marquee-scroll {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        .marquee-track {
-          animation: marquee-scroll 25s linear infinite;
-          display: flex;
-          width: max-content;
-        }
-      `}</style>
-      <div className="marquee-track">
-        {[...items, ...items, ...items, ...items].map((item, i) => (
-          <span key={i} className="flex items-center whitespace-nowrap">
-            <span className="px-7 text-xs font-bold uppercase tracking-[0.2em] text-[#6C7363]">
-              {item}
-            </span>
-            <span className="text-[#1B3A1B] text-sm">✦</span>
-          </span>
-        ))}
+    <motion.div
+      className="border-y border-border bg-bg-alt px-6 py-6"
+      variants={stagger}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-12">
+          <motion.p
+            variants={fadeUp}
+            className="shrink-0 text-xs font-black uppercase tracking-widest text-text-muted"
+          >
+            Trusted by
+          </motion.p>
+          <div className="h-px w-full bg-border md:hidden" />
+          <div className="flex flex-wrap items-center justify-center gap-8 md:justify-start">
+            {clients.map((client) => (
+              <motion.span
+                key={client}
+                variants={fadeUp}
+                className="text-sm font-bold tracking-tight text-text-secondary transition-colors hover:text-accent"
+              >
+                {client}
+              </motion.span>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

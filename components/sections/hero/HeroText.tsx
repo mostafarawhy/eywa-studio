@@ -1,0 +1,90 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+const fadeIn = {
+  hidden: { opacity: 0, y: 12, filter: "blur(3px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 1.1, ease: [0.25, 0.1, 0.25, 1] } as const,
+  },
+};
+
+const avatars = [
+  { initials: "AK", bg: "#BF0413" },
+  { initials: "MR", bg: "#1A1612" },
+  { initials: "SL", bg: "#403A2E" },
+  { initials: "TW", bg: "#A89880" },
+];
+
+export default function HeroText() {
+  return (
+    <div className="flex flex-col gap-6">
+      <motion.h1
+        variants={fadeIn}
+        className="max-w-xl text-6xl font-black leading-[1.02] tracking-[-0.04em] text-text-primary"
+      >
+        We build brands
+        <br />
+        <span className="text-accent">that grow.</span>
+      </motion.h1>
+
+      <motion.p
+        variants={fadeIn}
+        className="max-w-lg text-lg leading-relaxed text-text-secondary"
+      >
+        Strategy, design, and motion for businesses that want to lead their
+        market — not follow it.
+      </motion.p>
+
+      <motion.div variants={fadeIn} className="flex flex-wrap gap-4">
+        <Link
+          href="#contact"
+          className="group flex items-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-[rgba(191,4,19,0.25)] transition-all hover:opacity-90"
+        >
+          Start a Project
+          <span className="transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </Link>
+        <Link
+          href="#services"
+          className="flex items-center gap-2 rounded-xl border border-border bg-white/70 px-7 py-3.5 text-sm font-bold text-text-secondary backdrop-blur-sm transition-all hover:border-accent hover:text-accent"
+        >
+          See Our Work
+        </Link>
+      </motion.div>
+
+      <motion.div variants={fadeIn} className="flex items-center gap-4">
+        <div className="flex">
+          {avatars.map((avatar, i) => (
+            <div
+              key={avatar.initials}
+              className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-bg text-xs font-black text-white"
+              style={{
+                marginLeft: i === 0 ? 0 : -9,
+                background: avatar.bg,
+                zIndex: 4 - i,
+                position: "relative",
+              }}
+            >
+              {avatar.initials}
+            </div>
+          ))}
+        </div>
+        <div className="h-7 w-px bg-border" />
+        <div>
+          <div className="text-xs font-bold text-accent">★★★★★ 5.0</div>
+          <div className="text-xs text-text-secondary">
+            Trusted by{" "}
+            <span className="font-bold text-text-primary">40+ clients</span>{" "}
+            worldwide
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
