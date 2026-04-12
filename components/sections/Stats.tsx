@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 const stats = [
   {
     num: "120+",
@@ -9,28 +13,54 @@ const stats = [
     label: "Client Satisfaction",
     desc: "Based on post-project surveys",
   },
-  { num: "5★", label: "Average Review", desc: "On Upwork and direct clients" },
+  {
+    num: "5★",
+    label: "Average Review",
+    desc: "On Upwork and direct clients",
+  },
 ];
+
+const statVariant = {
+  hidden: { opacity: 0, x: -20, filter: "blur(4px)" },
+  show: {
+    opacity: 1,
+    x: 0,
+    filter: "blur(0px)",
+    transition: { duration: 1.1, ease: [0.25, 0.1, 0.25, 1] } as const,
+  },
+};
+
+const stagger = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.18, delayChildren: 0.05 },
+  },
+};
 
 export default function Stats() {
   return (
-    <section className="bg-[#1B3A1B] px-6 py-6">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 md:grid-cols-3">
+    <section className="bg-stats-bg px-6 py-6">
+      <motion.div
+        className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3"
+        variants={stagger}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+      >
         {stats.map((s) => (
-          <div
+          <motion.div
             key={s.label}
-            className="border-l-2 border-white/10 pl-8 first:border-l-0 first:pl-0"
+            variants={statVariant}
+            className="border-l-2 border-white/10 pl-6 first:border-l-0 first:pl-0"
           >
-            <div className="mb-1 text-3xl font-black text-[#F5F3EE]">
-              {s.num}
-            </div>
-            <div className="mb-1 text-base font-bold text-[#F5F3EE]">
+            <div className="mb-1 text-3xl font-black text-bg">{s.num}</div>
+            <div className="mb-0.5 text-sm font-bold text-bg opacity-80">
               {s.label}
             </div>
-            <div className="text-sm text-[#6C7363]">{s.desc}</div>
-          </div>
+            <div className="text-xs text-text-muted">{s.desc}</div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

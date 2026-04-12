@@ -9,8 +9,8 @@
   --color-text-secondary: #403a2e;
   --color-text-muted: #a89880;
   --color-accent: #bf0413;
-  --color-accent-tint: rgba(191, 4, 19, 0.08);
-  --color-accent-border: rgba(191, 4, 19, 0.2);
+  --color-accent-tint: color-mix(in srgb, #bf0413 8%, transparent);
+  --color-accent-border: color-mix(in srgb, #bf0413 20%, transparent);
   --color-border: #d9c8b0;
   --color-marquee-bg: #1a1612;
   --color-input-bg: #faf7f2;
