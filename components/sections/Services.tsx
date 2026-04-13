@@ -61,9 +61,8 @@ const rowStagger = {
 
 export default function Services() {
   return (
-    <section id="services" className="bg-bg px-6 py-24">
+    <section id="services" className="bg-bg-card px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        {/* Header */}
         <motion.div
           className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
           variants={headerStagger}
@@ -95,7 +94,6 @@ export default function Services() {
           </motion.p>
         </motion.div>
 
-        {/* Rows */}
         <motion.div
           className="divide-y divide-[rgba(191,4,19,0.15)]"
           variants={rowStagger}

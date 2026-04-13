@@ -44,12 +44,12 @@ export default function Navbar() {
             Contact
           </Link>
         </div>
-        <Link
+        <a
           href="#contact"
           className="rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[rgba(191,4,19,0.2)] transition-all hover:opacity-90"
         >
           Start a Project
-        </Link>
+        </a>
       </div>
     </motion.nav>
   );

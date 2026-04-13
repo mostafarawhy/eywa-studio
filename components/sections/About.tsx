@@ -32,7 +32,7 @@ export default function About() {
   return (
     <section id="about" className="bg-bg px-6 py-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 md:grid-cols-2">
-        {/* Left — text */}
+
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -71,7 +71,7 @@ export default function About() {
           </motion.div>
         </motion.div>
 
-        {/* Right — image placeholder */}
+
         <motion.div
           variants={slideLeft}
           initial="hidden"

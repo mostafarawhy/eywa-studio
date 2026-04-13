@@ -20,7 +20,7 @@ export default function Hero() {
           "linear-gradient(135deg, #EDE0CC 0%, #F5F0E8 45%, #EDE8DC 100%)",
       }}
     >
-      {/* Dot grid */}
+
       <div
         className="pointer-events-none absolute inset-0 opacity-50"
         style={{
@@ -30,7 +30,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Crimson orb top right */}
+
       <motion.div
         className="pointer-events-none absolute -right-40 -top-40 h-[700px] w-[700px] rounded-full"
         style={{
@@ -41,7 +41,7 @@ export default function Hero() {
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Warm orb bottom left */}
+
       <motion.div
         className="pointer-events-none absolute -bottom-20 -left-20 h-[500px] w-[500px] rounded-full"
         style={{
@@ -52,7 +52,7 @@ export default function Hero() {
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Center orb */}
+
       <motion.div
         className="pointer-events-none absolute right-[15%] top-[30%] h-[400px] w-[400px] rounded-full"
         style={{
@@ -63,7 +63,7 @@ export default function Hero() {
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Content grid */}
+
       <motion.div
         className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2"
         variants={stagger}

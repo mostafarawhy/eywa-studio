@@ -27,7 +27,7 @@ export default function BlobCanvas() {
       variants={fadeIn}
       className="relative flex items-center justify-center"
     >
-      {/* Floating tags */}
+
       <span className="absolute -top-1 left-14 z-20 animate-float-1 rounded-full border border-border bg-bg-card px-3 py-1 text-[10px] font-bold text-accent shadow-sm">
         Brand Identity
       </span>
@@ -38,7 +38,7 @@ export default function BlobCanvas() {
         Motion
       </span>
 
-      {/* Blob */}
+
       <svg
         viewBox="-28 -20 228 228"
         xmlns="http://www.w3.org/2000/svg"
@@ -68,7 +68,7 @@ export default function BlobCanvas() {
           </clipPath>
         </defs>
 
-        {/* White blob surface */}
+
         <path fill="#FAF7F2" stroke="#D9C8B0" strokeWidth="1.5">
           <animate
             attributeName="d"
@@ -80,7 +80,7 @@ export default function BlobCanvas() {
           />
         </path>
 
-        {/* Dot grid */}
+
         <rect
           x="-28"
           y="-20"
@@ -92,7 +92,7 @@ export default function BlobCanvas() {
         />
 
         <g clipPath="url(#blobClip)">
-          {/* Comment bubble Nova */}
+
           <rect
             x="10"
             y="18"
@@ -135,7 +135,7 @@ export default function BlobCanvas() {
             fill="rgba(191,4,19,0.18)"
           />
 
-          {/*  Comment bubble Client */}
+
           <rect
             x="106"
             y="40"
@@ -178,7 +178,7 @@ export default function BlobCanvas() {
             fill="rgba(64,58,46,0.22)"
           />
 
-          {/*  Task checklist  */}
+
           <rect
             x="8"
             y="94"
@@ -285,7 +285,7 @@ export default function BlobCanvas() {
             fill="rgba(26,22,18,0.1)"
           />
 
-          {/*  Approval stamp  */}
+
           <circle
             cx="152"
             cy="148"
@@ -335,7 +335,7 @@ export default function BlobCanvas() {
             />
           </path>
 
-          {/*  cursor  */}
+
           <g>
             <animateTransform
               attributeName="transform"
@@ -366,7 +366,7 @@ export default function BlobCanvas() {
             </text>
           </g>
 
-          {/*  cursor 2  */}
+
           <g>
             <animateTransform
               attributeName="transform"
