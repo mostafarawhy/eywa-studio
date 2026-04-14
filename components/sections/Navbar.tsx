@@ -3,11 +3,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import LoginModal from "@/components/ui/LoginModal";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -57,20 +55,12 @@ export default function Navbar() {
               Contact
             </Link>
           </div>
-          <div className="hidden items-center gap-3 md:flex">
-            <button
-              onClick={() => setLoginOpen(true)}
-              className="rounded-xl border border-border px-5 py-2.5 text-sm font-bold text-text-secondary transition-all hover:border-accent hover:text-accent"
-            >
-              Login
-            </button>
-            <a
-              href="#contact"
-              className="rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[rgba(191,4,19,0.2)] transition-all hover:opacity-90"
-            >
-              Start a Project
-            </a>
-          </div>
+          <a
+            href="#contact"
+            className="hidden rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[rgba(191,4,19,0.2)] transition-all hover:opacity-90 md:flex"
+          >
+            Start a Project
+          </a>
           <button
             className="flex flex-col gap-1.5 md:hidden"
             onClick={() => setIsOpen((prev) => !prev)}
@@ -79,17 +69,13 @@ export default function Navbar() {
             <span
               className="block h-0.5 w-5 bg-text-primary transition-all duration-300"
               style={{
-                transform: isOpen
-                  ? "rotate(45deg) translateY(3px)"
-                  : "none",
+                transform: isOpen ? "rotate(45deg) translateY(3px)" : "none",
               }}
             />
             <span
               className="block h-0.5 w-5 bg-text-primary transition-all duration-300"
               style={{
-                transform: isOpen
-                  ? "rotate(-45deg) translateY(-3px)"
-                  : "none",
+                transform: isOpen ? "rotate(-45deg) translateY(-3px)" : "none",
               }}
             />
           </button>
@@ -133,12 +119,6 @@ export default function Navbar() {
             >
               Contact
             </a>
-            <button
-              onClick={() => { setLoginOpen(true); setIsOpen(false); }}
-              className="rounded-xl border border-border px-8 py-3 text-sm font-bold text-text-secondary transition-all hover:border-accent hover:text-accent"
-            >
-              Login
-            </button>
             <a
               href="#contact"
               className="rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[rgba(191,4,19,0.2)] transition-all hover:opacity-90"
@@ -149,8 +129,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
     </>
   );
 }

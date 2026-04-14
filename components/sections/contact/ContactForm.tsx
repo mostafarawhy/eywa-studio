@@ -37,7 +37,7 @@ export default function ContactForm() {
               variants={fadeIn}
               className="mb-1 text-xs font-black uppercase tracking-widest text-accent"
             >
-              Create your account
+              Send us a message
             </motion.p>
 
             <motion.div
@@ -87,55 +87,6 @@ export default function ContactForm() {
               </motion.div>
             </motion.div>
 
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              animate="show"
-              className="grid grid-cols-1 gap-5 sm:grid-cols-2"
-            >
-              <motion.div variants={fieldVariant}>
-                <label className="mb-2 block text-xs font-black uppercase tracking-widest text-text-muted">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  placeholder="••••••••"
-                  onFocus={() => setFocused("password")}
-                  onBlur={() => setFocused(null)}
-                  className="w-full rounded-xl border bg-input-bg px-4 py-3.5 text-sm text-text-primary outline-none transition-all duration-300"
-                  style={{
-                    borderColor:
-                      focused === "password" ? "#BF0413" : "#D9C8B0",
-                    boxShadow:
-                      focused === "password"
-                        ? "0 0 0 3px rgba(191,4,19,0.1)"
-                        : "none",
-                  }}
-                />
-              </motion.div>
-
-              <motion.div variants={fieldVariant}>
-                <label className="mb-2 block text-xs font-black uppercase tracking-widest text-text-muted">
-                  Confirm Password
-                </label>
-                <input
-                  type="password"
-                  placeholder="••••••••"
-                  onFocus={() => setFocused("confirm")}
-                  onBlur={() => setFocused(null)}
-                  className="w-full rounded-xl border bg-input-bg px-4 py-3.5 text-sm text-text-primary outline-none transition-all duration-300"
-                  style={{
-                    borderColor:
-                      focused === "confirm" ? "#BF0413" : "#D9C8B0",
-                    boxShadow:
-                      focused === "confirm"
-                        ? "0 0 0 3px rgba(191,4,19,0.1)"
-                        : "none",
-                  }}
-                />
-              </motion.div>
-            </motion.div>
-
             <motion.div variants={fieldVariant}>
               <label className="mb-2 block text-xs font-black uppercase tracking-widest text-text-muted">
                 Tell Us About Your Project
@@ -147,8 +98,7 @@ export default function ContactForm() {
                 onBlur={() => setFocused(null)}
                 className="w-full rounded-xl border bg-input-bg px-4 py-3.5 text-sm text-text-primary outline-none transition-all duration-300"
                 style={{
-                  borderColor:
-                    focused === "project" ? "#BF0413" : "#D9C8B0",
+                  borderColor: focused === "project" ? "#BF0413" : "#D9C8B0",
                   boxShadow:
                     focused === "project"
                       ? "0 0 0 3px rgba(191,4,19,0.1)"
@@ -164,7 +114,7 @@ export default function ContactForm() {
               whileTap={{ scale: 0.98 }}
               className="group flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-4 text-sm font-black text-white shadow-lg shadow-[rgba(191,4,19,0.25)] transition-all hover:opacity-90"
             >
-              Create Account & Send
+              Send a Message
               <motion.span
                 animate={{ x: [0, 4, 0] }}
                 transition={{
@@ -176,13 +126,6 @@ export default function ContactForm() {
                 →
               </motion.span>
             </motion.button>
-
-            <p className="text-center text-xs text-text-muted">
-              Already have an account?{" "}
-              <span className="cursor-pointer font-bold text-accent hover:underline">
-                Sign in
-              </span>
-            </p>
           </motion.form>
         ) : (
           <ContactSuccess onReset={() => setSubmitted(false)} />

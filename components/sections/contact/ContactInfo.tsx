@@ -31,9 +31,8 @@ export default function ContactInfo() {
         variants={fadeIn}
         className="mb-8 text-base md:text-lg text-text-secondary"
       >
-        Create your account and tell us about your project. We&apos;ll get back
-        to you within 24 hours — then you can track everything from your
-        dashboard.
+        Tell us about your project and we&apos;ll get back to you within 24
+        hours. No fluff — just a direct conversation about what you need.
       </motion.p>
 
       <motion.div variants={stagger} className="flex flex-col gap-4">
@@ -49,20 +48,6 @@ export default function ContactInfo() {
             <span className="text-sm text-text-secondary">{item.text}</span>
           </motion.div>
         ))}
-      </motion.div>
-
-      <motion.div
-        variants={fadeIn}
-        className="mt-10 rounded-2xl border border-[rgba(191,4,19,0.2)] bg-[rgba(191,4,19,0.04)] p-5"
-      >
-        <p className="mb-1 text-xs font-black uppercase tracking-widest text-accent">
-          Client Portal
-        </p>
-        <p className="text-sm text-text-secondary">
-          After submitting you&apos;ll get access to your personal dashboard —
-          track project status, messages, deliverables, and invoices all
-          in one place.
-        </p>
       </motion.div>
     </motion.div>
   );
