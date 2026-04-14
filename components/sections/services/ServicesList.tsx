@@ -1,21 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { services } from "./data";
+import { Service } from "@/sanity/types";
 import { rowVariant, rowStagger } from "./variants";
 
-export default function ServicesList() {
+interface ServicesListProps {
+  services: Service[];
+}
+
+export default function ServicesList({ services }: ServicesListProps) {
   return (
     <motion.div
       className="divide-y divide-[rgba(191,4,19,0.15)]"
       variants={rowStagger}
       initial="hidden"
       whileInView="show"
+      onClick={() =>
+        document
+          .getElementById("contact")
+          ?.scrollIntoView({ behavior: "smooth" })
+      }
       viewport={{ once: true, amount: 0.1 }}
     >
       {services.map((s) => (
         <motion.div
-          key={s.num}
+          key={s._id}
           variants={rowVariant}
           className="group flex cursor-pointer items-center gap-8 py-6 md:py-8 transition-all duration-300 hover:pl-2"
         >
@@ -26,7 +35,7 @@ export default function ServicesList() {
             <h3 className="mb-1.5 text-xl md:text-2xl font-black text-text-primary transition-colors duration-300 group-hover:text-accent">
               {s.title}
             </h3>
-            <p className="text-text-secondary">{s.desc}</p>
+            <p className="text-text-secondary">{s.description}</p>
           </div>
           <span className="hidden rounded-full border border-[rgba(191,4,19,0.25)] bg-[rgba(191,4,19,0.06)] px-3 py-1 text-xs font-bold text-accent md:block">
             {s.tag}

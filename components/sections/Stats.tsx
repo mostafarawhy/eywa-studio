@@ -51,9 +51,11 @@ export default function Stats() {
           <motion.div
             key={s.label}
             variants={statVariant}
-            className="border-t border-white/10 pt-6 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0 md:border-l-2 md:pl-6 md:first:pl-0"
+            className="border-t border-white/10 pt-6 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0 md:border-l-2 md:pl-6 md:first:pl-0 md:first:border-l-0 text-center md:text-left"
           >
-            <div className="mb-1 text-2xl md:text-3xl font-black text-bg">{s.num}</div>
+            <div className="mb-1 text-2xl md:text-3xl font-black text-bg">
+              {s.num}
+            </div>
             <div className="mb-0.5 text-sm font-bold text-bg opacity-80">
               {s.label}
             </div>
