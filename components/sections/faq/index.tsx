@@ -11,7 +11,7 @@ export default function FAQ() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="bg-bg px-6 py-24">
+    <section className="bg-bg px-6 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <FAQHeader />
 

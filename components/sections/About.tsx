@@ -30,7 +30,7 @@ const slideLeft = {
 
 export default function About() {
   return (
-    <section id="about" className="bg-bg px-6 py-24">
+    <section id="about" className="bg-bg px-6 py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 md:grid-cols-2">
 
         <motion.div
@@ -47,7 +47,7 @@ export default function About() {
           </motion.p>
           <motion.h2
             variants={fadeIn}
-            className="mb-6 text-5xl text-text-primary"
+            className="mb-6 text-3xl md:text-5xl text-text-primary"
           >
             A studio that
             <br />
@@ -77,7 +77,7 @@ export default function About() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="relative h-80 overflow-hidden rounded-2xl"
+          className="relative h-64 md:h-80 overflow-hidden rounded-2xl"
           style={{
             background: "linear-gradient(135deg, #EDE0CC, #F5F0E8)",
           }}

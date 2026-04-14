@@ -14,7 +14,7 @@ const stagger = {
 export default function Hero() {
   return (
     <section
-      className="relative overflow-hidden px-6 min-h-[calc(90vh-73px)] flex flex-col justify-center bg-bg"
+      className="relative overflow-hidden px-6 py-16 md:py-0 min-h-[calc(90vh-73px)] flex flex-col justify-center bg-bg"
       style={{
         background:
           "linear-gradient(135deg, #EDE0CC 0%, #F5F0E8 45%, #EDE8DC 100%)",

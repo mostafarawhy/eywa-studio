@@ -21,7 +21,7 @@ export default function ContactInfo() {
       </motion.p>
       <motion.h2
         variants={fadeIn}
-        className="mb-6 text-5xl text-text-primary"
+        className="mb-6 text-3xl md:text-5xl text-text-primary"
       >
         Let&apos;s build
         <br />
@@ -29,7 +29,7 @@ export default function ContactInfo() {
       </motion.h2>
       <motion.p
         variants={fadeIn}
-        className="mb-8 text-lg text-text-secondary"
+        className="mb-8 text-base md:text-lg text-text-secondary"
       >
         Create your account and tell us about your project. We&apos;ll get back
         to you within 24 hours — then you can track everything from your

@@ -12,7 +12,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-bg-card px-6 py-24"
+      className="relative overflow-hidden bg-bg-card px-6 py-16 md:py-24"
     >
       <motion.div
         className="pointer-events-none absolute inset-0 z-10 bg-bg-card"

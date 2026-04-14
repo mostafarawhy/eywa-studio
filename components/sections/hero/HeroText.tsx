@@ -25,7 +25,7 @@ export default function HeroText() {
     <div className="flex flex-col gap-6">
       <motion.h1
         variants={fadeIn}
-        className="max-w-xl text-6xl font-black leading-[1.02] tracking-[-0.04em] text-text-primary"
+        className="max-w-xl text-4xl md:text-5xl lg:text-6xl font-black leading-[1.02] tracking-[-0.04em] text-text-primary"
       >
         We build brands
         <br />
@@ -34,14 +34,14 @@ export default function HeroText() {
 
       <motion.p
         variants={fadeIn}
-        className="max-w-lg text-lg leading-relaxed text-text-secondary"
+        className="max-w-lg text-base md:text-lg leading-relaxed text-text-secondary"
       >
         Strategy, design, and motion for businesses that want to lead their
         market — not follow it.
       </motion.p>
 
       <motion.div variants={fadeIn} className="flex flex-wrap gap-4">
-        <Link
+        <a
           href="#contact"
           className="group flex items-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-[rgba(191,4,19,0.25)] transition-all hover:opacity-90"
         >
@@ -49,7 +49,7 @@ export default function HeroText() {
           <span className="transition-transform group-hover:translate-x-1">
             →
           </span>
-        </Link>
+        </a>
         <Link
           href="#services"
           className="flex items-center gap-2 rounded-xl border border-border bg-white/70 px-7 py-3.5 text-sm font-bold text-text-secondary backdrop-blur-sm transition-all hover:border-accent hover:text-accent"

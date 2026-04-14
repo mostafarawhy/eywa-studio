@@ -20,13 +20,13 @@ const stagger = {
 export default function Footer() {
   return (
     <motion.footer
-      className="border-t border-border bg-footer-bg px-6 py-8"
+      className="border-t border-border bg-footer-bg px-6 py-6 md:py-8"
       variants={stagger}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.3 }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between">
+      <div className="mx-auto flex flex-col gap-3 items-center text-center md:flex-row md:text-left md:justify-between max-w-6xl">
         <motion.div
           variants={fadeIn}
           className="text-sm font-black text-text-primary"

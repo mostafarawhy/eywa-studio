@@ -17,13 +17,13 @@ export default function ServicesList() {
         <motion.div
           key={s.num}
           variants={rowVariant}
-          className="group flex cursor-pointer items-center gap-8 py-8 transition-all duration-300 hover:pl-2"
+          className="group flex cursor-pointer items-center gap-8 py-6 md:py-8 transition-all duration-300 hover:pl-2"
         >
           <span className="min-w-[40px] text-sm font-black text-[rgba(191,4,19,0.3)] transition-colors duration-300 group-hover:text-accent">
             {s.num}
           </span>
           <div className="flex-1">
-            <h3 className="mb-1.5 text-2xl font-black text-text-primary transition-colors duration-300 group-hover:text-accent">
+            <h3 className="mb-1.5 text-xl md:text-2xl font-black text-text-primary transition-colors duration-300 group-hover:text-accent">
               {s.title}
             </h3>
             <p className="text-text-secondary">{s.desc}</p>

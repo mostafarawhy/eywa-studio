@@ -39,7 +39,7 @@ const stagger = {
 
 export default function Stats() {
   return (
-    <section className="bg-stats-bg px-6 py-6">
+    <section className="bg-stats-bg px-6 py-8 md:py-6">
       <motion.div
         className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3"
         variants={stagger}
@@ -51,9 +51,9 @@ export default function Stats() {
           <motion.div
             key={s.label}
             variants={statVariant}
-            className="border-l-2 border-white/10 pl-6 first:border-l-0 first:pl-0"
+            className="border-t border-white/10 pt-6 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0 md:border-l-2 md:pl-6 md:first:pl-0"
           >
-            <div className="mb-1 text-3xl font-black text-bg">{s.num}</div>
+            <div className="mb-1 text-2xl md:text-3xl font-black text-bg">{s.num}</div>
             <div className="mb-0.5 text-sm font-bold text-bg opacity-80">
               {s.label}
             </div>
