@@ -20,3 +20,37 @@ export const faqQuery = groq`
     order
   }
 `;
+export const testimonialsQuery = groq`
+  *[_type == "testimonial"] | order(order asc) {
+    _id,
+    stars,
+    name,
+    role,
+    quote,
+    initials,
+    color,
+    metric,
+    metricLabel,
+    order
+  }
+`;
+
+export const aboutQuery = groq`
+  *[_type == "about"][0] {
+    _id,
+    heading,
+    paragraph1,
+    paragraph2,
+    image
+  }
+`;
+
+export const statsQuery = groq`
+  *[_type == "stat"] | order(order asc) {
+    _id,
+    num,
+    label,
+    desc,
+    order
+  }
+`;

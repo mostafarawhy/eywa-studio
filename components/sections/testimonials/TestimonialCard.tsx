@@ -1,16 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-  initials: string;
-  color: string;
-  metric: string;
-  metricLabel: string;
-}
+import type { Testimonial } from "@/sanity/types";
 
 interface Props {
   testimonial: Testimonial;
@@ -29,7 +20,7 @@ export default function TestimonialCard({
 }: Props) {
   return (
     <motion.div
-      className="relative z-20 flex flex-1 cursor-pointer flex-col gap-3 rounded-2xl border border-border bg-bg p-6"
+      className="relative z-20 flex flex-1 cursor-pointer flex-col gap-2 rounded-2xl border border-border bg-bg p-4"
       initial={{ opacity: 0, y: 24, filter: "blur(5px)" }}
       whileInView={{
         opacity: 1,
@@ -44,8 +35,7 @@ export default function TestimonialCard({
       viewport={{ once: true, amount: 0.2 }}
       animate={{
         scale: hovered === i ? 1.06 : hovered !== null ? 0.96 : 1,
-        filter:
-          hovered !== null && hovered !== i ? "blur(3px)" : "blur(0px)",
+        filter: hovered !== null && hovered !== i ? "blur(3px)" : "blur(0px)",
         zIndex: hovered === i ? 30 : 20,
         boxShadow:
           hovered === i
@@ -57,38 +47,40 @@ export default function TestimonialCard({
       onHoverStart={onHoverStart}
       onHoverEnd={onHoverEnd}
     >
-      <div className="text-xs font-bold tracking-widest text-accent">
-        ★★★★★
+      <div className="text-[10px] font-bold tracking-widest text-accent">
+        {"★".repeat(t.stars)}
       </div>
 
       <div
-        className="font-serif text-4xl leading-none text-accent"
+        className="font-serif text-2xl leading-none text-accent"
         style={{ opacity: 0.25 }}
       >
         &quot;
       </div>
 
-      <p className="flex-1 text-base italic leading-relaxed text-text-secondary">
+      <p className="flex-1 text-sm italic leading-relaxed text-text-secondary">
         {t.quote}
       </p>
 
-      <div className="flex items-center gap-3 rounded-xl border border-[rgba(191,4,19,0.2)] bg-[rgba(191,4,19,0.05)] px-4 py-2.5">
-        <div className="text-xl font-black text-accent">{t.metric}</div>
-        <div className="text-[10px] font-bold uppercase tracking-widest text-text-muted">
-          {t.metricLabel}
+      <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+        <div className="flex items-center gap-2">
+          <div
+            className="flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-black text-white"
+            style={{ background: t.color }}
+          >
+            {t.initials}
+          </div>
+          <div>
+            <div className="text-sm font-bold text-text-primary">{t.name}</div>
+            <div className="text-[10px] text-text-muted">{t.role}</div>
+          </div>
         </div>
-      </div>
 
-      <div className="flex items-center gap-3 border-t border-border pt-5">
-        <div
-          className="flex h-10 w-10 items-center justify-center rounded-full text-xs font-black text-white"
-          style={{ background: t.color }}
-        >
-          {t.initials}
-        </div>
-        <div>
-          <div className="font-bold text-text-primary">{t.name}</div>
-          <div className="text-xs text-text-muted">{t.role}</div>
+        <div className="flex items-center gap-1.5 rounded-xl border border-[rgba(191,4,19,0.2)] bg-[rgba(191,4,19,0.05)] px-3 py-2">
+          <div className="text-sm font-black text-accent">{t.metric}</div>
+          <div className="text-[9px] font-bold uppercase tracking-widest text-text-muted">
+            {t.metricLabel}
+          </div>
         </div>
       </div>
     </motion.div>
