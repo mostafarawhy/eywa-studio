@@ -4,6 +4,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
+const NAV_LINKS = [
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#testimonials" },
+  { label: "Contact", href: "#contact" },
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -29,38 +36,26 @@ export default function Navbar() {
           >
             Eywa<span className="text-accent">.</span>
           </Link>
+
           <div className="hidden items-center gap-8 md:flex">
-            <Link
-              href="#services"
-              className="text-sm text-text-muted transition-colors hover:text-text-primary"
-            >
-              Services
-            </Link>
-            <Link
-              href="#about"
-              className="text-sm text-text-muted transition-colors hover:text-text-primary"
-            >
-              About
-            </Link>
-            <Link
-              href="#testimonials"
-              className="text-sm text-text-muted transition-colors hover:text-text-primary"
-            >
-              Work
-            </Link>
-            <Link
-              href="#contact"
-              className="text-sm text-text-muted transition-colors hover:text-text-primary"
-            >
-              Contact
-            </Link>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm text-text-muted transition-colors hover:text-text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
+
           <a
             href="#contact"
             className="hidden rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[rgba(191,4,19,0.2)] transition-all hover:opacity-90 md:flex"
           >
             Start a Project
           </a>
+
           <button
             className="flex flex-col gap-1.5 md:hidden"
             onClick={() => setIsOpen((prev) => !prev)}
@@ -91,34 +86,16 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <a
-              href="#services"
-              className="text-3xl font-black text-text-primary transition-colors hover:text-accent"
-              onClick={() => setIsOpen(false)}
-            >
-              Services
-            </a>
-            <a
-              href="#about"
-              className="text-3xl font-black text-text-primary transition-colors hover:text-accent"
-              onClick={() => setIsOpen(false)}
-            >
-              About
-            </a>
-            <a
-              href="#testimonials"
-              className="text-3xl font-black text-text-primary transition-colors hover:text-accent"
-              onClick={() => setIsOpen(false)}
-            >
-              Work
-            </a>
-            <a
-              href="#contact"
-              className="text-3xl font-black text-text-primary transition-colors hover:text-accent"
-              onClick={() => setIsOpen(false)}
-            >
-              Contact
-            </a>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-3xl font-black text-text-primary transition-colors hover:text-accent"
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
             <a
               href="#contact"
               className="rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[rgba(191,4,19,0.2)] transition-all hover:opacity-90"
