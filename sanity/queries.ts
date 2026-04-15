@@ -54,3 +54,12 @@ export const statsQuery = groq`
     order
   }
 `;
+
+export const contactQuery = groq`
+  *[_type == "contact"][0] {
+    _id,
+    heading,
+    paragraph,
+    trustItems
+  }
+`;

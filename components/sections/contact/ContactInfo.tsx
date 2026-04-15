@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { trustItems } from "./data";
 import { fadeIn, stagger } from "./variants";
+import type { Contact } from "@/sanity/types";
 
-export default function ContactInfo() {
+export default function ContactInfo({ contact }: { contact: Contact }) {
   return (
     <motion.div
       className="pt-4"
@@ -23,20 +23,17 @@ export default function ContactInfo() {
         variants={fadeIn}
         className="mb-6 text-3xl md:text-5xl text-text-primary"
       >
-        Let&apos;s build
-        <br />
-        something great.
+        {contact.heading}
       </motion.h2>
       <motion.p
         variants={fadeIn}
         className="mb-8 text-base md:text-lg text-text-secondary"
       >
-        Tell us about your project and we&apos;ll get back to you within 24
-        hours. No fluff — just a direct conversation about what you need.
+        {contact.paragraph}
       </motion.p>
 
       <motion.div variants={stagger} className="flex flex-col gap-4">
-        {trustItems.map((item) => (
+        {contact.trustItems.map((item) => (
           <motion.div
             key={item.text}
             variants={fadeIn}

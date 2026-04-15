@@ -42,3 +42,15 @@ export type Stat = {
   desc: string;
   order: number;
 };
+
+export type TrustItem = {
+  icon: string;
+  text: string;
+};
+
+export type Contact = {
+  _id: string;
+  heading: string;
+  paragraph: string;
+  trustItems: TrustItem[];
+};
