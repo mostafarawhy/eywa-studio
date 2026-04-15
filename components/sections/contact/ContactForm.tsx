@@ -11,8 +11,8 @@ export default function ContactForm() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 40, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, x: 40 }}
+      whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 1.1, ease: [0.25, 0.1, 0.25, 1] }}
       viewport={{ once: true, amount: 0.2 }}
       className="relative rounded-2xl border border-border bg-bg-card p-5 md:p-8 shadow-xl shadow-[rgba(191,4,19,0.06)]"
@@ -25,7 +25,7 @@ export default function ContactForm() {
             key="form"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, filter: "blur(4px)" }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
             className="flex flex-col gap-5"
             onSubmit={(e) => {

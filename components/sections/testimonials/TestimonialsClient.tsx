@@ -31,9 +31,9 @@ export default function TestimonialsClient({
           <motion.div
             key={page}
             custom={direction}
-            initial={{ opacity: 0, x: direction * 40, filter: "blur(6px)" }}
-            animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, x: direction * -40, filter: "blur(6px)" }}
+            initial={{ opacity: 0, x: direction * 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: direction * -40 }}
             transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
             className="grid grid-cols-1 gap-6 md:grid-cols-3"
           >

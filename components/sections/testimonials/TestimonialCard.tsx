@@ -21,11 +21,10 @@ export default function TestimonialCard({
   return (
     <motion.div
       className="relative z-20 flex flex-1 cursor-pointer flex-col gap-2 rounded-2xl border border-border bg-bg p-4"
-      initial={{ opacity: 0, y: 24, filter: "blur(5px)" }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
         transition: {
           duration: 1,
           delay: i * 0.15,
@@ -35,7 +34,6 @@ export default function TestimonialCard({
       viewport={{ once: true, amount: 0.2 }}
       animate={{
         scale: hovered === i ? 1.06 : hovered !== null ? 0.96 : 1,
-        filter: hovered !== null && hovered !== i ? "blur(3px)" : "blur(0px)",
         zIndex: hovered === i ? 30 : 20,
         boxShadow:
           hovered === i

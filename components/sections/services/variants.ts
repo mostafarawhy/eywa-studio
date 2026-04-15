@@ -1,9 +1,8 @@
 export const headerFade = {
-  hidden: { opacity: 0, y: 12, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 12 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 1.1, ease: [0.25, 0.1, 0.25, 1] } as const,
   },
 };
@@ -14,11 +13,10 @@ export const headerStagger = {
 };
 
 export const rowVariant = {
-  hidden: { opacity: 0, x: 60, filter: "blur(6px)" },
+  hidden: { opacity: 0, x: 60 },
   show: {
     opacity: 1,
     x: 0,
-    filter: "blur(0px)",
     transition: { duration: 0.9, ease: [0.25, 0.1, 0.25, 1] } as const,
   },
 };
