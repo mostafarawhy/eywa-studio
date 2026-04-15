@@ -33,7 +33,6 @@ export default function AboutClient({ about }: { about: About }) {
   return (
     <section id="about" className="bg-bg px-6 py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 md:grid-cols-2">
-
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -84,6 +83,7 @@ export default function AboutClient({ about }: { about: About }) {
               src={urlFor(about.image).width(800).height(600).url()}
               alt={about.heading}
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
           ) : (

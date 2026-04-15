@@ -15,7 +15,7 @@ export default function ContactForm() {
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 1.1, ease: [0.25, 0.1, 0.25, 1] }}
       viewport={{ once: true, amount: 0.2 }}
-      className="relative rounded-2xl border border-border bg-bg-card p-5 md:p-8 shadow-xl shadow-[rgba(191,4,19,0.06)]"
+      className="relative min-h-[420px] rounded-2xl border border-border bg-bg-card p-5 md:p-8 shadow-xl shadow-[rgba(191,4,19,0.06)]"
     >
       <div className="absolute left-0 right-0 top-0 h-[3px] rounded-t-2xl bg-accent" />
 

@@ -27,7 +27,7 @@ export default function Navbar() {
             href="/"
             className="text-[15px] font-black tracking-tight text-text-primary"
           >
-            Nova<span className="text-accent">.</span>
+            Eywa<span className="text-accent">.</span>
           </Link>
           <div className="hidden items-center gap-8 md:flex">
             <Link

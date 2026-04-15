@@ -362,7 +362,7 @@ export default function BlobCanvas() {
               fill="white"
               fontFamily="system-ui"
             >
-              Nova
+              Eywa
             </text>
           </g>
 

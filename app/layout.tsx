@@ -3,9 +3,9 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nova Studio — Digital Branding & Web Design Agency",
+  title: "Eywa Studio — Digital Branding & Web Design Agency",
   description:
-    "Nova Studio is a digital agency specializing in brand identity, web design, motion design, and digital strategy for ambitious businesses.",
+    "Eywa Studio is a digital agency specializing in brand identity, web design, motion design, and digital strategy for ambitious businesses.",
   keywords: [
     "digital agency",
     "branding",
@@ -13,18 +13,18 @@ export const metadata: Metadata = {
     "motion design",
     "Next.js",
   ],
-  authors: [{ name: "Nova Studio" }],
+  authors: [{ name: "Eywa Studio" }],
   openGraph: {
-    title: "Nova Studio — Digital Branding & Web Design Agency",
+    title: "Eywa Studio — Digital Branding & Web Design Agency",
     description:
       "Strategy, design, and motion for businesses that want to lead their market.",
-    url: "https://novastudio.vercel.app",
-    siteName: "Nova Studio",
+    url: "https://eywa-studio.vercel.app",
+    siteName: "Eywa Studio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nova Studio — Digital Branding & Web Design Agency",
+    title: "Eywa Studio — Digital Branding & Web Design Agency",
     description:
       "Strategy, design, and motion for businesses that want to lead their market.",
   },

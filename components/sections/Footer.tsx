@@ -19,21 +19,21 @@ const stagger = {
 export default function Footer() {
   return (
     <motion.footer
-      className="border-t border-border bg-footer-bg px-6 py-6 md:py-8"
+      className="border-t border-border bg-footer-bg px-6 py-5 md:py-5"
       variants={stagger}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.3 }}
     >
-      <div className="mx-auto flex flex-col gap-3 items-center text-center md:flex-row md:text-left md:justify-between max-w-6xl">
+      <div className="mx-auto flex flex-col gap-2 items-center text-center md:flex-row md:text-left md:justify-between max-w-6xl">
         <motion.div
           variants={fadeIn}
           className="text-sm font-black text-text-primary"
         >
-          Nova<span className="text-accent">.</span>
+          Eywa<span className="text-accent">.</span>
         </motion.div>
         <motion.p variants={fadeIn} className="text-xs text-text-muted">
-          © 2025 Nova Studio. All rights reserved.
+          © 2025 Eywa Studio. All rights reserved.
         </motion.p>
       </div>
     </motion.footer>
