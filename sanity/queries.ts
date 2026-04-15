@@ -10,3 +10,13 @@ export const servicesQuery = groq`
     order
   }
 `;
+
+export const faqQuery = groq`
+  *[_type == "faq"] | order(order asc) {
+    _id,
+    num,
+    question,
+    answer,
+    order
+  }
+`;

@@ -1,19 +1,21 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { faqs } from "./data";
+
 import { fadeIn } from "./variants";
+import type { FAQ } from "@/sanity/types";
 
 interface Props {
   active: number;
   setActive: (i: number) => void;
+  faqs: FAQ[];
 }
 
-export default function FAQAnswerPanel({ active, setActive }: Props) {
+export default function FAQAnswerPanel({ active, setActive, faqs }: Props) {
   return (
     <motion.div
       variants={fadeIn}
-      className="relative flex flex-col justify-between rounded-2xl border border-border bg-bg-card p-8 md:p-10"
+      className="relative flex flex-col justify-between rounded-2xl border border-border bg-bg-card p-8 md:p-10 h-[368px]"
     >
       <div className="absolute left-0 right-0 top-0 h-[3px] rounded-t-2xl bg-accent" />
 
@@ -31,13 +33,13 @@ export default function FAQAnswerPanel({ active, setActive }: Props) {
           </span>
 
           <h3 className="text-2xl font-black leading-snug text-text-primary">
-            {faqs[active].q}
+            {faqs[active].question}
           </h3>
 
           <div className="h-px w-12 bg-accent opacity-40" />
 
-          <p className="text-base leading-relaxed text-text-secondary">
-            {faqs[active].a}
+          <p className="text-base leading-relaxed text-text-secondary overflow-y-auto">
+            {faqs[active].answer}
           </p>
         </motion.div>
       </AnimatePresence>

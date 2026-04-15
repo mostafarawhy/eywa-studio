@@ -1,20 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { faqs } from "./data";
+import type { FAQ } from "@/sanity/types";
 import { fadeIn } from "./variants";
 
 interface Props {
   active: number;
   setActive: (i: number) => void;
+  faqs: FAQ[];
 }
 
-export default function FAQQuestionList({ active, setActive }: Props) {
+export default function FAQQuestionList({ active, setActive, faqs }: Props) {
   return (
-    <motion.div variants={fadeIn} className="flex flex-col">
+    <motion.div
+      variants={fadeIn}
+      className="flex flex-col overflow-y-auto max-h-[368px] pr-2"
+    >
       {faqs.map((f, i) => (
         <button
-          key={f.q}
+          key={f._id}
           onClick={() => setActive(i)}
           className={`group flex items-start gap-5 border-b py-5 text-left transition-all duration-300 first:border-t ${
             active === i ? "border-[rgba(191,4,19,0.2)]" : "border-border"
@@ -35,7 +39,7 @@ export default function FAQQuestionList({ active, setActive }: Props) {
                   : "text-text-primary group-hover:text-accent"
               }`}
             >
-              {f.q}
+              {f.question}
             </h3>
             <motion.span
               animate={{ rotate: active === i ? 45 : 0 }}

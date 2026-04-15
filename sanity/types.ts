@@ -6,3 +6,11 @@ export type Service = {
   tag: string;
   order: number;
 };
+
+export type FAQ = {
+  _id: string;
+  num: string;
+  question: string;
+  answer: string;
+  order: number;
+};
