@@ -26,7 +26,7 @@ export default function ServicesList({ services }: ServicesListProps) {
         <motion.div
           key={s._id}
           variants={rowVariant}
-          className="group flex cursor-pointer items-center gap-8 py-6 md:py-8 transition-all duration-300 hover:pl-2"
+          className="group flex cursor-pointer items-center gap-8 py-4 md:py-6 transition-all duration-300 hover:pl-2"
         >
           <span className="min-w-[40px] text-sm font-black text-[rgba(191,4,19,0.3)] transition-colors duration-300 group-hover:text-accent">
             {s.num}

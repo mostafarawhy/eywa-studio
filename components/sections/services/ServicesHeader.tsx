@@ -6,7 +6,7 @@ import { headerFade, headerStagger } from "./variants";
 export default function ServicesHeader() {
   return (
     <motion.div
-      className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+      className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
       variants={headerStagger}
       initial="hidden"
       whileInView="show"
@@ -19,19 +19,13 @@ export default function ServicesHeader() {
         >
           What We Do
         </motion.p>
-        <motion.h2
-          variants={headerFade}
-          className="text-5xl text-text-primary"
-        >
+        <motion.h2 variants={headerFade} className="text-5xl text-text-primary">
           Services built
           <br />
           for growth.
         </motion.h2>
       </div>
-      <motion.p
-        variants={headerFade}
-        className="max-w-xs text-text-secondary"
-      >
+      <motion.p variants={headerFade} className="max-w-xs text-text-secondary">
         Every service is designed to move the needle — not just look good.
       </motion.p>
     </motion.div>
