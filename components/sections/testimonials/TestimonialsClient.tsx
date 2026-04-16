@@ -13,8 +13,15 @@ export default function TestimonialsClient({
   const [page, setPage] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
+  const [isMobile, setIsMobile] = useState(false);
 
-  const perPage = 3;
+  // detect mobile on mount
+  if (typeof window !== "undefined") {
+    const mobile = window.innerWidth < 768;
+    if (mobile !== isMobile) setIsMobile(mobile);
+  }
+
+  const perPage = isMobile ? 1 : 3;
   const totalPages = Math.ceil(testimonials.length / perPage);
   const visible = testimonials.slice(page * perPage, page * perPage + perPage);
 
@@ -26,7 +33,7 @@ export default function TestimonialsClient({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="relative">
+      <div className="relative min-h-[280px] md:min-h-[320px]">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={page}
