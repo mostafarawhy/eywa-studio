@@ -1,36 +1,165 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eywa Studio
+
+A modern animated agency landing page with headless CMS.
+
+Eywa Studio is a digital agency website built with Next.js and Sanity.io. It presents the agency's services, work, and contact information through a series of animated sections powered by Framer Motion. All content is managed via a headless Sanity CMS, and form submissions are delivered to email via Web3Forms. The site is deployed on Vercel.
+
+**Live Demo:** [https://eywa-studio.vercel.app](https://eywa-studio.vercel.app)
+
+---
+
+## Tech Stack
+
+| Tool | Purpose | Version |
+|------|---------|---------|
+| Next.js | React framework, routing, SSR | 15 |
+| TypeScript | Static typing | 5 |
+| Tailwind CSS | Utility-first styling | v4 |
+| Framer Motion | Animations and transitions | 12 |
+| Sanity.io | Headless CMS | 5 |
+| Web3Forms | Contact form email delivery | — |
+| Vercel | Hosting and deployment | — |
+
+---
+
+## Features
+
+- Fully responsive layout across all screen sizes
+- Animated sections using Framer Motion (scroll-triggered and entrance animations)
+- Headless CMS via Sanity — all content editable without touching code
+- Contact form with real email delivery via Web3Forms
+- Embedded Sanity Studio accessible at `/studio`
+- Deployed on Vercel with zero-config CI/CD
+
+---
+
+## Project Structure
+
+```
+eywa-studio/
+├── app/
+│   ├── layout.tsx          # Root layout, metadata, fonts
+│   ├── page.tsx            # Home page — composes all sections
+│   ├── globals.css
+│   └── studio/             # Embedded Sanity Studio route
+├── components/
+│   ├── sections/
+│   │   ├── Navbar.tsx
+│   │   ├── hero/
+│   │   ├── Marquee.tsx
+│   │   ├── services/
+│   │   ├── Stats.tsx
+│   │   ├── About.tsx
+│   │   ├── testimonials/
+│   │   ├── faq/
+│   │   ├── contact/
+│   │   └── Footer.tsx
+│   └── ui/
+├── sanity/
+│   ├── schemaTypes/        # Content type schemas
+│   ├── lib/
+│   ├── client.ts
+│   ├── env.ts
+│   ├── queries.ts          # GROQ queries
+│   └── types.ts            # TypeScript types for Sanity documents
+├── lib/
+├── public/
+├── sanity.config.ts
+├── next.config.ts
+└── package.json
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/mostafarawhy/eywa-studio.git
+cd eywa-studio
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Set up environment variables**
+
+Create a `.env.local` file at the project root:
+
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+NEXT_PUBLIC_SANITY_DATASET=production
+```
+
+**4. Run the development server**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site. The Sanity Studio is available at [http://localhost:3000/studio](http://localhost:3000/studio).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+| Variable | Description | Where to find it |
+|----------|-------------|-----------------|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Unique ID of your Sanity project | [sanity.io/manage](https://www.sanity.io/manage) → project settings |
+| `NEXT_PUBLIC_SANITY_DATASET` | Dataset name (typically `production`) | Sanity project → Datasets tab |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## CMS
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All content is managed through Sanity Studio, accessible at `/studio`. The following content types are defined:
 
-## Deploy on Vercel
+- **Services** — agency service offerings displayed in the services section
+- **FAQ** — frequently asked questions with ordered display
+- **Testimonials** — client testimonials with metrics and star ratings
+- **About** — agency description and image for the about section
+- **Stats** — key performance numbers shown in the stats section
+- **Contact** — heading, paragraph, and trust items for the contact section
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roadmap
+
+The following features are planned as post-delivery enhancements.
+
+### Phase 1 — AI Chatbot
+- Floating chat widget embedded in the landing page
+- Powered by OpenRouter or Anthropic API
+- Responds based on agency services, pricing, and FAQ content
+- Pulls live data from Sanity so answers stay current without code changes
+
+### Phase 2 — Client Dashboard
+- Authentication via NextAuth.js v5 — credentials and Google OAuth
+- Role-based access control — CLIENT and ADMIN roles
+- Clients view project status, messages, and invoices
+- Admins manage all clients, update project progress, and send messages
+
+### Phase 3 — Messaging
+- Per-project message threads between client and admin
+- Email notifications on new messages via Resend
+- Real-time updates via polling or WebSockets
+
+### Phase 4 — Payments
+- Stripe integration for invoice creation and payment
+- Admin generates invoice, client pays directly from dashboard
+- Webhook-driven payment status updates
+- Prisma 5 + PostgreSQL (Neon) for persistent data storage
+
+## Deployment
+
+The project is deployed on Vercel. Environment variables (`NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`) must be added in the Vercel dashboard under Project Settings → Environment Variables before deploying. Pushes to `main` trigger automatic deployments.
+
+---
+
+## Author
+
+**Mostafa Rawhy** — [github.com/mostafarawhy](https://github.com/mostafarawhy)
