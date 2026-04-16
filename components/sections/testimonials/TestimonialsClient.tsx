@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import TestimonialCard from "./TestimonialCard";
 import type { Testimonial } from "@/sanity/types";
@@ -13,15 +13,17 @@ export default function TestimonialsClient({
   const [page, setPage] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
-  const [isMobile, setIsMobile] = useState(false);
+  const [perPage, setPerPage] = useState(3);
 
-  // detect mobile on mount
-  if (typeof window !== "undefined") {
-    const mobile = window.innerWidth < 768;
-    if (mobile !== isMobile) setIsMobile(mobile);
-  }
+  useEffect(() => {
+    function update() {
+      setPerPage(window.innerWidth < 768 ? 1 : 3);
+    }
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
-  const perPage = isMobile ? 1 : 3;
   const totalPages = Math.ceil(testimonials.length / perPage);
   const visible = testimonials.slice(page * perPage, page * perPage + perPage);
 
