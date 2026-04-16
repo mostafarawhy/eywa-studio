@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import type { About } from "@/sanity/types";
 import { urlFor } from "@/sanity/lib/image";
+import SectionWrapper from "@/components/ui/SectionWrapper";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 12 },
@@ -32,7 +33,7 @@ const slideLeft = {
 export default function AboutClient({ about }: { about: About }) {
   return (
     <section id="about" className="bg-bg px-6 py-16 md:py-24">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 md:grid-cols-2">
+      <SectionWrapper className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 md:grid-cols-2">
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -92,7 +93,7 @@ export default function AboutClient({ about }: { about: About }) {
             </div>
           )}
         </motion.div>
-      </div>
+      </SectionWrapper>
     </section>
   );
 }
