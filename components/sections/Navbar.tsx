@@ -33,7 +33,7 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        className={`sticky top-0 z-50 border-b border-border bg-[rgba(245,240,232,0.88)] backdrop-blur-md ${scrolled ? "py-2.5" : "py-4"}`}
+        className={`sticky top-0 z-50 bg-transparent ${scrolled ? "py-2.5" : "py-4"}`}
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
@@ -41,7 +41,7 @@ export default function Navbar() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
           <Link
             href="/"
-            className="text-[15px] font-black tracking-tight text-text-primary"
+            className="text-[26px] font-black tracking-tight text-text-primary"
           >
             Eywa<span className="text-accent">.</span>
           </Link>
@@ -51,7 +51,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="group relative text-[11px] uppercase tracking-[0.12em] text-text-muted transition-colors hover:text-text-primary"
+                className="group relative text-sm uppercase tracking-[0.12em] text-text-muted transition-colors hover:text-text-primary"
               >
                 <span className="relative">
                   {link.label}

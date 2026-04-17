@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { motion } from "framer-motion";
 import HeroText from "./HeroText";
 
@@ -19,17 +20,6 @@ export default function Hero() {
           "linear-gradient(135deg, #EDE0CC 0%, #F5F0E8 45%, #EDE8DC 100%)",
       }}
     >
-
-      <div
-        className="pointer-events-none absolute inset-0 opacity-50"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, #C4AE88 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-
       <motion.div
         className="pointer-events-none absolute -right-40 -top-40 h-[700px] w-[700px] rounded-full"
         style={{
@@ -39,7 +29,6 @@ export default function Hero() {
         animate={{ y: [0, -24, 0], x: [0, 12, 0] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
-
 
       <motion.div
         className="pointer-events-none absolute -bottom-20 -left-20 h-[500px] w-[500px] rounded-full"
@@ -51,7 +40,6 @@ export default function Hero() {
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
       />
 
-
       <motion.div
         className="pointer-events-none absolute right-[15%] top-[30%] h-[400px] w-[400px] rounded-full"
         style={{
@@ -62,7 +50,6 @@ export default function Hero() {
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       />
 
-
       <motion.div
         className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2"
         variants={stagger}
@@ -70,74 +57,179 @@ export default function Hero() {
         animate="show"
       >
         <HeroText />
-        <div className="hidden lg:flex items-center justify-center relative h-[480px] w-full">
+        <div className="hidden lg:flex items-center justify-center relative h-[520px] w-full">
 
-          {/* Diagonal background panel */}
-          <div
-            className="absolute inset-0 rounded-3xl overflow-hidden"
-            style={{
-              background: "linear-gradient(145deg, #EDE0CC 0%, #E8E0D0 100%)",
-              clipPath: "polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%)"
-            }}
-          />
-
-          {/* Card 1 — Projects Delivered — top left of panel */}
+          {/* Card 1 — Motion Preview */}
           <motion.div
-            className="absolute top-12 left-[8%] bg-bg-card rounded-2xl p-5 shadow-xl w-[180px]"
-            animate={{ y: [0, -10, 0] }}
+            className="absolute top-8 left-[4%] bg-bg-card rounded-2xl shadow-xl w-[210px] overflow-hidden"
+            style={{ border: "1px solid rgba(217,200,176,0.5)" }}
+            animate={{ y: [0, -12, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="h-0.5 w-8 bg-accent mb-3" />
-            <div className="text-[10px] font-bold tracking-[0.15em] uppercase text-text-muted mb-1">
-              Projects Delivered
+            <div className="p-4 pb-3">
+              <div className="h-[1.5px] w-[22px] bg-accent mb-2" />
+              <div className="text-[7px] font-bold tracking-[0.18em] uppercase text-text-muted mb-3">Motion Preview</div>
+              <div className="rounded-lg overflow-hidden bg-[#1A1612] h-[80px] flex items-center justify-center relative mb-3">
+                <MotionShapes />
+                <div className="absolute w-7 h-7 rounded-full border border-white/30 bg-white/10 flex items-center justify-center">
+                  <div style={{ width: 0, height: 0, borderTop: "5px solid transparent", borderBottom: "5px solid transparent", borderLeft: "8px solid white", marginLeft: "2px" }} />
+                </div>
+              </div>
+              <div className="flex justify-between items-center mb-1.5">
+                <span className="text-[8px] font-bold text-text-primary">Brand Intro — v3</span>
+                <span className="text-[7px] font-bold text-accent">0:24s</span>
+              </div>
+              <div className="h-[3px] bg-bg-alt rounded-full overflow-hidden relative">
+                <motion.div
+                  className="absolute top-0 left-0 h-full bg-accent rounded-full"
+                  animate={{ width: ["15%", "82%", "15%"] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </div>
+              <div className="flex justify-between mt-1">
+                {["0:00", "0:06", "0:12", "0:24"].map(t => (
+                  <span key={t} className="text-[7px] text-text-muted font-bold" style={{ fontFamily: "monospace" }}>{t}</span>
+                ))}
+              </div>
             </div>
-            <div className="text-3xl font-black text-text-primary font-serif">
-              120<span className="text-accent">+</span>
-            </div>
-            <div className="text-[11px] text-text-muted mt-1">Branding, web & motion</div>
           </motion.div>
 
-          {/* Card 2 — Client Rating — right side */}
+          {/* Card 2 — Typography */}
           <motion.div
-            className="absolute top-[38%] right-[6%] bg-bg-card rounded-2xl p-5 shadow-xl w-[172px]"
+            className="absolute top-[42%] right-[3%] bg-bg-card rounded-2xl shadow-xl w-[190px]"
+            style={{ border: "1px solid rgba(217,200,176,0.5)" }}
             animate={{ y: [0, -14, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
           >
-            <div className="h-0.5 w-8 bg-accent mb-3" />
-            <div className="text-[10px] font-bold tracking-[0.15em] uppercase text-text-muted mb-1">
-              Client Rating
-            </div>
-            <div className="text-accent text-base mb-1">★★★★★</div>
-            <div className="text-3xl font-black text-text-primary font-serif">5.0</div>
-            <div className="flex mt-2 gap-[-4px]">
-              {["#BF0413","#1A1612","#403A2E"].map((bg, i) => (
-                <div
-                  key={i}
-                  className="h-6 w-6 rounded-full border-2 border-bg-card text-[8px] font-black text-white flex items-center justify-center"
-                  style={{ background: bg, marginLeft: i === 0 ? 0 : -6, zIndex: 3 - i, position: "relative" }}
-                />
-              ))}
+            <div className="p-4">
+              <div className="h-[1.5px] w-[22px] bg-accent mb-2" />
+              <div className="text-[7px] font-bold tracking-[0.18em] uppercase text-text-muted mb-3">Typography</div>
+              <div className="bg-bg rounded-lg p-3 mb-3">
+                <div className="font-serif text-[28px] font-black text-text-primary leading-none tracking-tight mb-2 flex items-center gap-[1px]">
+                  <TypingText />
+                  <motion.span
+                    className="inline-block w-[2px] h-6 bg-accent align-middle"
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 0.8, repeat: Infinity }}
+                  />
+                </div>
+                <div className="h-px bg-border mb-2" />
+                <div className="text-[10px] font-bold text-text-secondary">DM Sans — Body</div>
+                <div className="text-[8px] text-text-muted tracking-[0.06em]">ABCDEFG · 123456</div>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[7px] text-text-muted font-bold">2 typefaces</span>
+                <span className="text-[7px] font-bold text-accent">Approved ✓</span>
+              </div>
             </div>
           </motion.div>
 
-          {/* Card 3 — Current Project — bottom center */}
+          {/* Card 3 — Logo System */}
           <motion.div
-            className="absolute bottom-10 left-[14%] bg-bg-card rounded-2xl p-5 shadow-xl w-[190px]"
-            animate={{ y: [0, -8, 0] }}
+            className="absolute bottom-8 left-[16%] bg-bg-card rounded-2xl shadow-xl w-[175px]"
+            style={{ border: "1px solid rgba(217,200,176,0.5)" }}
+            animate={{ y: [0, -10, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }}
           >
-            <div className="h-0.5 w-8 bg-accent mb-3" />
-            <div className="text-[10px] font-bold tracking-[0.15em] uppercase text-text-muted mb-1">
-              Current Project
+            <div className="p-4">
+              <div className="h-[1.5px] w-[22px] bg-accent mb-2" />
+              <div className="text-[7px] font-bold tracking-[0.18em] uppercase text-text-muted mb-3">Logo System</div>
+              <div className="bg-[#1A1612] rounded-lg h-[88px] flex items-center justify-center mb-3">
+                <LogoReveal />
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-[9px] font-bold text-text-primary">Eywa Studio</span>
+                <span className="text-[7px] font-bold text-accent bg-accent-tint px-2 py-0.5 rounded-full" style={{ border: "1px solid rgba(191,4,19,0.15)" }}>Drawing…</span>
+              </div>
             </div>
-            <div className="text-base font-black text-text-primary font-serif">
-              Brand Identity
-            </div>
-            <div className="text-[11px] text-text-muted mt-1">Nexus Studio · In Progress</div>
           </motion.div>
 
         </div>
       </motion.div>
     </section>
+  );
+}
+
+function MotionShapes() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center gap-2 pointer-events-none">
+      <motion.div
+        className="w-7 h-7 rounded-full bg-accent"
+        animate={{ scale: [1, 1.3, 0.8, 1], x: [0, 8, -4, 0], opacity: [1, 0.7, 1, 1] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="w-5 h-5 bg-bg-alt rounded-sm"
+        animate={{ rotate: [0, 45, 0], scale: [1, 1.2, 1] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+      />
+      <motion.div
+        className="w-[2px] h-8 bg-text-muted"
+        animate={{ scaleY: [1, 0.4, 1] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+      />
+    </div>
+  );
+}
+
+function TypingText() {
+  const words = ["Eywa", "Brand", "Motion", "Eywa"];
+  const [index, setIndex] = React.useState(0);
+  const [displayed, setDisplayed] = React.useState("");
+  const [deleting, setDeleting] = React.useState(false);
+
+  React.useEffect(() => {
+    const target = words[index % words.length];
+    if (!deleting && displayed.length < target.length) {
+      const t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 120);
+      return () => clearTimeout(t);
+    } else if (!deleting && displayed.length === target.length) {
+      const t = setTimeout(() => setDeleting(true), 1200);
+      return () => clearTimeout(t);
+    } else if (deleting && displayed.length > 0) {
+      const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 80);
+      return () => clearTimeout(t);
+    } else if (deleting && displayed.length === 0) {
+      setDeleting(false);
+      setIndex(i => i + 1);
+    }
+  }, [displayed, deleting, index]);
+
+  return <span>{displayed}</span>;
+}
+
+function LogoReveal() {
+  return (
+    <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <motion.rect
+        x="15" y="15" width="40" height="40" rx="8"
+        fill="#BF0413"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 0, 1, 1, 0] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 0.6, 0.85, 1] }}
+      />
+      <motion.path
+        d="M20 50 L35 20 L50 50 M27 38 L43 38"
+        stroke="#BF0413"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+        initial={{ pathLength: 0, opacity: 0.3 }}
+        animate={{ pathLength: [0, 1, 1, 0], opacity: [0.3, 1, 1, 0.3] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.5, 0.85, 1] }}
+      />
+      <motion.path
+        d="M20 50 L35 20 L50 50 M27 38 L43 38"
+        stroke="white"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 0, 1, 1, 0] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.4, 0.6, 0.85, 1] }}
+      />
+    </svg>
   );
 }

@@ -37,7 +37,7 @@ const avatars = [
 export default function HeroText() {
   return (
     <div className="flex flex-col gap-6">
-      <motion.div variants={fadeIn} className="flex items-center gap-3 mb-2">
+      <motion.div variants={fadeIn} className="flex items-center gap-3">
         <span className="block h-px w-8 bg-accent" />
         <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-accent">
           Digital Branding Agency
@@ -53,7 +53,11 @@ export default function HeroText() {
         {["We", "build"].map((w) => (
           <span
             key={w}
-            style={{ overflow: "hidden", display: "inline-block", marginRight: "0.25em" }}
+            style={{
+              overflow: "hidden",
+              display: "inline-block",
+              marginRight: "0.25em",
+            }}
           >
             <motion.span variants={word} style={{ display: "inline-block" }}>
               {w}
@@ -61,7 +65,10 @@ export default function HeroText() {
           </span>
         ))}
         <br />
-        <em className="text-accent not-italic" style={{ overflow: "hidden", display: "inline-block" }}>
+        <em
+          className="text-accent not-italic"
+          style={{ overflow: "hidden", display: "inline-block" }}
+        >
           <motion.span variants={word} style={{ display: "inline-block" }}>
             brands
           </motion.span>
@@ -85,7 +92,7 @@ export default function HeroText() {
       <motion.div variants={fadeIn} className="flex flex-wrap gap-4">
         <a
           href="#contact"
-          className="group flex items-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-[rgba(191,4,19,0.25)] transition-all hover:opacity-90"
+          className="group flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-[rgba(191,4,19,0.25)] transition-all hover:opacity-90"
         >
           Start a Project
           <span className="transition-transform group-hover:translate-x-1">
@@ -94,7 +101,7 @@ export default function HeroText() {
         </a>
         <a
           href="#services"
-          className="flex items-center gap-2 rounded-xl border border-border bg-white/70 px-7 py-3.5 text-sm font-bold text-text-secondary backdrop-blur-sm transition-all hover:border-accent hover:text-accent"
+          className="flex items-center gap-2 rounded-full border border-border bg-white/70 px-7 py-3.5 text-sm font-bold text-text-secondary backdrop-blur-sm transition-all hover:border-accent hover:text-accent"
         >
           See Our Work
         </a>
