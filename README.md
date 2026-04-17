@@ -38,34 +38,80 @@ Eywa Studio is a digital agency website built with Next.js and Sanity.io. It pre
 ```
 eywa-studio/
 ├── app/
-│   ├── layout.tsx          # Root layout, metadata, fonts
-│   ├── page.tsx            # Home page — composes all sections
-│   ├── globals.css
-│   └── studio/             # Embedded Sanity Studio route
+│   ├── globals.css                    # Design tokens, animations
+│   ├── layout.tsx                     # Root layout, metadata, fonts
+│   ├── page.tsx                       # Home page — composes all sections
+│   └── studio/[[...tool]]/page.tsx    # Embedded Sanity Studio route
 ├── components/
 │   ├── sections/
-│   │   ├── Navbar.tsx
 │   │   ├── hero/
-│   │   ├── Marquee.tsx
+│   │   │   ├── index.tsx              # Server component, layout
+│   │   │   ├── HeroText.tsx           # Headline, paragraph, buttons
+│   │   │   ├── HeroCards.tsx          # Floating data cards
+│   │   │   ├── MotionShapes.tsx       # Animated background shapes
+│   │   │   ├── TypingText.tsx         # Typewriter effect
+│   │   │   └── LogoReveal.tsx         # Logo entrance animation
 │   │   ├── services/
-│   │   ├── Stats.tsx
-│   │   ├── About.tsx
-│   │   ├── testimonials/
+│   │   │   ├── index.tsx              # Async server, fetches Sanity
+│   │   │   ├── ServicesHeader.tsx
+│   │   │   ├── ServicesList.tsx
+│   │   │   └── variants.ts
 │   │   ├── faq/
+│   │   │   ├── index.tsx              # Async server, fetches Sanity
+│   │   │   ├── FAQClient.tsx          # Owns useState(active)
+│   │   │   ├── FAQHeader.tsx
+│   │   │   ├── FAQQuestionList.tsx
+│   │   │   ├── FAQAnswerPanel.tsx
+│   │   │   └── variants.ts
+│   │   ├── testimonials/
+│   │   │   ├── index.tsx              # Async server, slices to 7
+│   │   │   ├── TestimonialsClient.tsx # Carousel, responsive perPage
+│   │   │   ├── TestimonialsHeader.tsx
+│   │   │   ├── TestimonialCard.tsx
+│   │   │   └── variants.ts
 │   │   ├── contact/
+│   │   │   ├── index.tsx              # Async server
+│   │   │   ├── ContactInfo.tsx        # Left column, Sanity data
+│   │   │   ├── ContactForm.tsx        # Owns state + Web3Forms submit
+│   │   │   ├── ContactFields.tsx      # Pure UI, no state
+│   │   │   ├── ContactSuccess.tsx
+│   │   │   └── variants.ts
+│   │   ├── About.tsx                  # Async server component
+│   │   ├── AboutClient.tsx            # "use client", motion + image
+│   │   ├── Stats.tsx                  # Async server component
+│   │   ├── StatsClient.tsx            # "use client", animated stats
+│   │   ├── Navbar.tsx                 # Sticky nav, hamburger menu
+│   │   ├── Marquee.tsx                # Trusted-by scrolling bar
 │   │   └── Footer.tsx
 │   └── ui/
-├── sanity/
-│   ├── schemaTypes/        # Content type schemas
-│   ├── lib/
-│   ├── client.ts
-│   ├── env.ts
-│   ├── queries.ts          # GROQ queries
-│   └── types.ts            # TypeScript types for Sanity documents
+│       ├── AnimatedText.tsx
+│       ├── Button.tsx
+│       ├── ScrollToTop.tsx            # Fixed scroll-to-top button
+│       ├── SectionTag.tsx
+│       └── SectionWrapper.tsx         # Reusable entrance animation
 ├── lib/
-├── public/
-├── sanity.config.ts
-├── next.config.ts
+│   └── utils.ts
+├── sanity/
+│   ├── client.ts                      # Sanity client config
+│   ├── env.ts                         # Reads NEXT_PUBLIC_ env vars
+│   ├── queries.ts                     # All GROQ queries
+│   ├── types.ts                       # TypeScript types for documents
+│   ├── lib/
+│   │   ├── image.ts                   # createImageUrlBuilder helper
+│   │   └── live.ts
+│   └── schemaTypes/                   # service, faq, testimonial,
+│       ├── index.ts                   # about, stat, contact schemas
+│       ├── service.ts
+│       ├── faq.ts
+│       ├── testimonial.ts (testmonials.ts)
+│       ├── about.ts
+│       ├── stat.ts
+│       └── contact.ts
+├── sanity.config.ts                   # Root Sanity config
+├── sanity.cli.ts
+├── next.config.ts                     # cdn.sanity.io whitelisted
+├── CLAUDE.md
+├── AGENTS.md
 └── package.json
 ```
 

@@ -13,13 +13,18 @@ export default function ServicesHeader() {
       viewport={{ once: true, amount: 0.3 }}
     >
       <div>
-        <motion.div variants={headerFade} className="flex items-center gap-3 mb-3">
-          <span className="block h-px w-8 bg-accent" />
+        <motion.div
+          variants={headerFade}
+          className="flex items-center gap-3 mb-3"
+        >
           <span className="text-xs font-black uppercase tracking-widest text-accent">
             What We Do
           </span>
         </motion.div>
-        <motion.h2 variants={headerFade} className="font-serif text-5xl text-text-primary">
+        <motion.h2
+          variants={headerFade}
+          className="font-serif text-5xl text-text-primary"
+        >
           Services built
           <br />
           for growth.

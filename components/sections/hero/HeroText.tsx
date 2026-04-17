@@ -38,7 +38,6 @@ export default function HeroText() {
   return (
     <div className="flex flex-col gap-6">
       <motion.div variants={fadeIn} className="flex items-center gap-3">
-        <span className="block h-px w-8 bg-accent" />
         <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-accent">
           Digital Branding Agency
         </span>
