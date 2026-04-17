@@ -16,7 +16,6 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 import ScrollToTop from "@/components/ui/ScrollToTop";
-import LenisProvider from "@/components/ui/LenisProvider";
 
 export const metadata: Metadata = {
   title: "Eywa Studio — Digital Branding & Web Design Agency",
@@ -62,7 +61,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${dmSans.variable}`}
     >
       <body>
-        <LenisProvider>{children}</LenisProvider>
+        {children}
         <ScrollToTop />
       </body>
     </html>

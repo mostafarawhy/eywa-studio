@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import HeroText from "./HeroText";
-import BlobCanvas from "./BlobCanvas";
 
 const stagger = {
   hidden: {},
@@ -71,8 +70,72 @@ export default function Hero() {
         animate="show"
       >
         <HeroText />
-        <div className="hidden lg:flex items-center justify-center">
-          <BlobCanvas />
+        <div className="hidden lg:flex items-center justify-center relative h-[480px] w-full">
+
+          {/* Diagonal background panel */}
+          <div
+            className="absolute inset-0 rounded-3xl overflow-hidden"
+            style={{
+              background: "linear-gradient(145deg, #EDE0CC 0%, #E8E0D0 100%)",
+              clipPath: "polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%)"
+            }}
+          />
+
+          {/* Card 1 — Projects Delivered — top left of panel */}
+          <motion.div
+            className="absolute top-12 left-[8%] bg-bg-card rounded-2xl p-5 shadow-xl w-[180px]"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <div className="h-0.5 w-8 bg-accent mb-3" />
+            <div className="text-[10px] font-bold tracking-[0.15em] uppercase text-text-muted mb-1">
+              Projects Delivered
+            </div>
+            <div className="text-3xl font-black text-text-primary font-serif">
+              120<span className="text-accent">+</span>
+            </div>
+            <div className="text-[11px] text-text-muted mt-1">Branding, web & motion</div>
+          </motion.div>
+
+          {/* Card 2 — Client Rating — right side */}
+          <motion.div
+            className="absolute top-[38%] right-[6%] bg-bg-card rounded-2xl p-5 shadow-xl w-[172px]"
+            animate={{ y: [0, -14, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+          >
+            <div className="h-0.5 w-8 bg-accent mb-3" />
+            <div className="text-[10px] font-bold tracking-[0.15em] uppercase text-text-muted mb-1">
+              Client Rating
+            </div>
+            <div className="text-accent text-base mb-1">★★★★★</div>
+            <div className="text-3xl font-black text-text-primary font-serif">5.0</div>
+            <div className="flex mt-2 gap-[-4px]">
+              {["#BF0413","#1A1612","#403A2E"].map((bg, i) => (
+                <div
+                  key={i}
+                  className="h-6 w-6 rounded-full border-2 border-bg-card text-[8px] font-black text-white flex items-center justify-center"
+                  style={{ background: bg, marginLeft: i === 0 ? 0 : -6, zIndex: 3 - i, position: "relative" }}
+                />
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Card 3 — Current Project — bottom center */}
+          <motion.div
+            className="absolute bottom-10 left-[14%] bg-bg-card rounded-2xl p-5 shadow-xl w-[190px]"
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.6 }}
+          >
+            <div className="h-0.5 w-8 bg-accent mb-3" />
+            <div className="text-[10px] font-bold tracking-[0.15em] uppercase text-text-muted mb-1">
+              Current Project
+            </div>
+            <div className="text-base font-black text-text-primary font-serif">
+              Brand Identity
+            </div>
+            <div className="text-[11px] text-text-muted mt-1">Nexus Studio · In Progress</div>
+          </motion.div>
+
         </div>
       </motion.div>
     </section>
