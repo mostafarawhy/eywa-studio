@@ -9,7 +9,7 @@ export default function HeroCards() {
   return (
     <div className="hidden lg:flex items-center justify-center relative h-[520px] w-full">
 
-      {/* Card 1 — Motion Preview */}
+
       <motion.div
         className="absolute top-8 left-[4%]"
         initial={{ opacity: 0, x: -40 }}
@@ -52,7 +52,7 @@ export default function HeroCards() {
         </motion.div>
       </motion.div>
 
-      {/* Card 2 — Typography */}
+
       <motion.div
         className="absolute top-[42%] right-[3%]"
         initial={{ opacity: 0, x: 40 }}
@@ -90,7 +90,7 @@ export default function HeroCards() {
         </motion.div>
       </motion.div>
 
-      {/* Card 3 — Logo System */}
+
       <motion.div
         className="absolute bottom-8 left-[16%]"
         initial={{ opacity: 0, x: -40 }}
