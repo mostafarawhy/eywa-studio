@@ -206,6 +206,28 @@ The project is deployed on Vercel. Environment variables (`NEXT_PUBLIC_SANITY_PR
 
 ---
 
+## Screenshots
+
+### Hero
+![Hero Section](./public/screenshots/Hero-Section.png)
+
+### Services
+![Services Section](./public/screenshots/Services-Section.png)
+
+### About
+![About Section](./public/screenshots/About-Section.png)
+
+### Testimonials
+![Testimonials Section](./public/screenshots/Testmonials-Section.png)
+
+### FAQ
+![FAQ Section](./public/screenshots/FAQ-Section.png)
+
+### Contact
+![Contact Section](./public/screenshots/Contact-Form.png)
+
+---
+
 ## Author
 
 **Mostafa Rawhy** — [github.com/mostafarawhy](https://github.com/mostafarawhy)
