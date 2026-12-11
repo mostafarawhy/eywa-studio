@@ -4,7 +4,7 @@ A modern animated agency landing page with headless CMS.
 
 Eywa Studio is a digital agency website built with Next.js and Sanity.io. It presents the agency's services, work, and contact information through a series of animated sections powered by Framer Motion. All content is managed via a headless Sanity CMS, and form submissions are delivered to email via Web3Forms. The site is deployed on Vercel.
 
-**Live Demo:** [https://eywa-studio.vercel.app](https://eywa-studio.vercel.app)
+**Demo deployment:** [https://eywa-studio.vercel.app](https://eywa-studio.vercel.app) (placeholder content, not the client's live site)
 
 ---
 
@@ -29,7 +29,7 @@ Eywa Studio is a digital agency website built with Next.js and Sanity.io. It pre
 - Headless CMS via Sanity — all content editable without touching code
 - Contact form with real email delivery via Web3Forms
 - Embedded Sanity Studio accessible at `/studio`
-- Deployed on Vercel with zero-config CI/CD
+- Deployed on Vercel, with automatic deploys from GitHub
 
 ---
 
